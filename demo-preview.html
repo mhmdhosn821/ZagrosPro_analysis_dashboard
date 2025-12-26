@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Glass Analytics - Demo Preview</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Vazir', 'Tahoma', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .demo-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .demo-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .demo-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .demo-header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        :root {
+            --iga-glass-bg: rgba(255, 255, 255, 0.8);
+            --iga-glass-blur: 20px;
+            --iga-border-radius: 20px;
+            --iga-dash-height: 85vh;
+            --iga-dash-width: 100%;
+        }
+
+        .infinity-glass-container {
+            font-family: 'Vazir', 'Tahoma', sans-serif;
+            direction: rtl;
+            width: var(--iga-dash-width);
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .iga-dashboard {
+            background: var(--iga-glass-bg);
+            backdrop-filter: blur(var(--iga-glass-blur));
+            -webkit-backdrop-filter: blur(var(--iga-glass-blur));
+            border-radius: var(--iga-border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .iga-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .iga-tabs {
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            padding: 5px;
+            border-radius: 50px;
+        }
+
+        .iga-tab-btn {
+            padding: 10px 25px;
+            border: none;
+            background: transparent;
+            color: #333;
+            font-family: 'Vazir', 'Tahoma', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .iga-tab-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .iga-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .iga-fullscreen-btn {
+            padding: 10px 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: #333;
+            font-family: 'Vazir', 'Tahoma', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .iga-fullscreen-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .iga-content {
+            height: var(--iga-dash-height);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .demo-placeholder {
+            text-align: center;
+            padding: 40px;
+            color: #333;
+        }
+
+        .demo-placeholder h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .demo-placeholder p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-note {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-note strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🎨 Infinity Glass Analytics</h1>
+            <p>نمایش پیش‌نمای طراحی شیشه‌ای | Glassmorphism Design Preview</p>
+        </div>
+
+        <div class="infinity-glass-container">
+            <div class="iga-dashboard">
+                <div class="iga-header">
+                    <div class="iga-tabs">
+                        <button class="iga-tab-btn active" data-tab="general">
+                            گزارش جامع
+                        </button>
+                        <button class="iga-tab-btn" data-tab="live">
+                            رصد زنده
+                        </button>
+                    </div>
+                    <button class="iga-fullscreen-btn">
+                        <span class="fullscreen-icon">⛶</span> تمام صفحه
+                    </button>
+                </div>
+
+                <div class="iga-content">
+                    <div class="demo-placeholder">
+                        <h2>پنل تحلیلی شیشه‌ای</h2>
+                        <p>
+                            این یک پیش‌نمای استاتیک از طراحی پلاگین است.<br>
+                            در حالت واقعی، داشبورد Looker Studio یا Microsoft Clarity شما در این قسمت نمایش داده می‌شود.<br><br>
+                            <strong>ویژگی‌های کلیدی:</strong><br>
+                            ✨ طراحی Glassmorphism مدرن<br>
+                            🚀 بارگذاری تنبل برای بهینه‌سازی سرعت<br>
+                            🔒 Sandbox امن برای iframe<br>
+                            📱 واکنش‌گرا و سازگار با موبایل<br>
+                            🎨 قابلیت تنظیم کامل رنگ، شفافیت و تار شدگی
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-note">
+            <strong>📋 نحوه استفاده</strong>
+            <p>
+                برای استفاده از این پلاگین در وردپرس:<br>
+                1. فایل <code>infinity-glass-analytics.php</code> را در پوشه plugins آپلود کنید<br>
+                2. از منوی مدیریت تنظیمات را انجام دهید<br>
+                3. شورت‌کد <code>[infinity_glass]</code> را در صفحه مورد نظر قرار دهید
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Simple demo interactivity
+        document.querySelectorAll('.iga-tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.iga-tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelector('.iga-fullscreen-btn').addEventListener('click', function() {
+            alert('در نسخه واقعی، این دکمه داشبورد را به حالت تمام صفحه می‌برد.');
+        });
+    </script>
+</body>
+</html>
